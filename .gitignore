@@ -1,0 +1,36 @@
+# Audiobooks. Yours, large, and nothing to do with the code.
+*.m4b
+*.m4a
+*.mp3
+*.aax
+*.aaxc
+*.wav
+*.flac
+
+# Built things. All of them come back from ./build_app.sh, ./make_share.sh, and the Windows build.
+*.dmg
+*.exe
+Audiobook Toolkit.app/
+.build/
+.icon-pending/
+
+# The listening model: 148 MB, and the app offers to download it on first use.
+.models/
+
+# The Python environment. Rebuild with:
+#   python3 -m venv .venv
+#   .venv/bin/pip install customtkinter tkinterdnd2 Pillow pyinstaller
+.venv/
+
+# Scratch and per-run state.
+.tmp/
+.logs/
+__pycache__/
+*.pyc
+
+# Per-machine preferences -- theme, saved output folder, your word list. Worth
+# copying by hand when you move Macs, but it rewrites itself on every launch,
+# so tracking it would show the project as changed every time you open the app.
+.settings.json
+
+.DS_Store
