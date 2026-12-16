@@ -1,0 +1,48 @@
+name: Build Windows Installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      theme:
+        description: "Icon theme colour (Violet, Indigo, Blue, Teal, Green, Amber, Red)"
+        required: false
+        default: "Violet"
+  push:
+    branches: [main]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install customtkinter tkinterdnd2 Pillow pyinstaller
+
+      - name: Build and verify Windows installer
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $theme = "${{ inputs.theme }}"
+          if ([string]::IsNullOrWhiteSpace($theme)) { $theme = "Violet" }
+          .\windows\build_windows.ps1 -Theme $theme
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: audiobook-toolkit-windows-installer
+          path: Audiobook Toolkit.exe
+          if-no-files-found: error
+          retention-days: 30
